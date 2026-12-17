@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using PMS.Application.Features.Reports.GetClientTransferActivity;
 using PMS.Application.Features.Reports.GetClientTransferActivityExcel;
+using PMS.Application.Features.Reports.GetClientWisePerformance;
+using PMS.Application.Features.Reports.GetClientWisePerformanceExcel;
 using PMS.Application.Features.Reports.GetDailyOutboundSales;
 using PMS.Application.Features.Reports.GetDailyProductivityandTimeAllocationMatrix;
 using PMS.Application.Features.Reports.GetExcelTriumvirateTangoOfTelephony;
@@ -62,6 +64,24 @@ namespace PMS.API.Controllers
             var excelResponse = await _mediator.Send(query, cancellationToken);
 
             string fileName = "ClientTransferActivity.xlsx";
+
+            return File(
+                excelResponse["ExcelData"],
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                fileName);
+        }
+
+        [HttpGet]
+        [Route("[action]")]
+        public async Task<ActionResult> GetClientWisePerformanceReport([FromQuery] GetClientWisePerformanceQuery query, CancellationToken cancellationToken)
+            => Ok(await _mediator.Send(query));
+
+        [HttpGet("ClientWisePerformance/download-excel")]
+        public async Task<IActionResult> ClientWisePerformance([FromQuery] GetClientWisePerformanceExcelQuery query, CancellationToken cancellationToken)
+        {
+            var excelResponse = await _mediator.Send(query, cancellationToken);
+
+            string fileName = "ClientWisePerformance.xlsx";
 
             return File(
                 excelResponse["ExcelData"],

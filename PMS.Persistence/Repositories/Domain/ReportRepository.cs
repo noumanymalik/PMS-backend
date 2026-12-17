@@ -124,5 +124,17 @@ namespace PMS.Persistence.Repositories.Domain
             return listing;
         }
 
+        public async Task<IEnumerable<ReportResultClientWisePerformance>> ReportResultClientWisePerformanceData(DateTime startDate, CancellationToken cancellationToken = default)
+        {
+            var sqlParameters = new List<SqlParameter>
+                {
+                    new SqlParameter("@FromDate", startDate)
+                };
+
+            var listing = await DBContext.ReportResultClientWisePerformance.FromSqlRaw("EXEC [dbo].[ClientWisePerformance] @FromDate", sqlParameters.ToArray()).ToListAsync();
+
+            return listing;
+        }
+
     }
 }

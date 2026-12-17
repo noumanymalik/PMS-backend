@@ -12,6 +12,7 @@ namespace PMS.Application.Features.Imports.Commands.ImportClientSales
         public class ImportClientSalesCommand
         {
             public DateTime Date { get; set; }
+            public int Week { get; set; }
             public string AgentName { get; set; }
             public int InboundCalls { get; set; }
             public int InboundSales { get; set; }
@@ -47,46 +48,29 @@ namespace PMS.Application.Features.Imports.Commands.ImportClientSales
                     foreach (var item in sales.Sales)
                     {
                         Domain.Entities.Import.ClientSales sale = new Domain.Entities.Import.ClientSales();
-                        //int empId = await _unitOfWork.EmployeeRepository.GetIdByEmployeeNameAsync(item.AgentName, cancellationToken);
+                        int empId = await _unitOfWork.EmployeeRepository.GetIdByEmployeeNameAsync(item.AgentName, cancellationToken);
 
-                        sale.CreateDate = DateTime.Now;
-                        sale.Date = item.Date;
-                        sale.EmployeeName = item.AgentName;
-                        sale.InboundCalls = item.InboundCalls;
-                        sale.InboundSales = item.InboundSales;
-                        sale.TMobileTransfer = item.TMobileTransfer;
-                        sale.TMobileSales = item.TMobileSales;
-                        sale.ATT_Transfer = item.ATT_Transfer;
-                        sale.ATT_Sales = item.ATT_Sales;
-                        sale.SpectrumTransfer = item.SpectrumTransfer;
-                        sale.SpectrumSales = item.SpectrumSales;
-                        sale.SpanishTransfer = item.SpanishTransfer;
-                        sale.SpanishSales = item.SpanishSales;
-                        sale.ADTCalls = item.ADTCalls;
-                        sale.TotalSales = item.TotalSales;
+                        if (empId != 0)
+                        {
+                            sale.CreateDate = DateTime.Now;
+                            sale.Date = item.Date;
+                            sale.Week = item.Week;
+                            sale.EmployeeId = await _unitOfWork.EmployeeRepository.GetIdByEmployeeNameAsync(item.AgentName, cancellationToken);
+                            sale.InboundCalls = item.InboundCalls;
+                            sale.InboundSales = item.InboundSales;
+                            sale.TMobileTransfer = item.TMobileTransfer;
+                            sale.TMobileSales = item.TMobileSales;
+                            sale.ATT_Transfer = item.ATT_Transfer;
+                            sale.ATT_Sales = item.ATT_Sales;
+                            sale.SpectrumTransfer = item.SpectrumTransfer;
+                            sale.SpectrumSales = item.SpectrumSales;
+                            sale.SpanishTransfer = item.SpanishTransfer;
+                            sale.SpanishSales = item.SpanishSales;
+                            sale.ADTCalls = item.ADTCalls;
+                            sale.TotalSales = item.TotalSales;
 
-                        await _unitOfWork.ClientSalesRepository.AddAsync(sale);
-
-                        //if (empId != 0)
-                        //{
-                        //    sale.CreateDate = DateTime.Now;
-                        //    sale.Date = item.Date;
-                        //    sale.EmployeeId = await _unitOfWork.EmployeeRepository.GetIdByEmployeeNameAsync(item.AgentName, cancellationToken);
-                        //    sale.InboundCalls = item.InboundCalls;
-                        //    sale.InboundSales = item.InboundSales;
-                        //    sale.TMobileTransfer = item.TMobileTransfer;
-                        //    sale.TMobileSales = item.TMobileSales;
-                        //    sale.ATT_Transfer = item.ATT_Transfer;
-                        //    sale.ATT_Sales = item.ATT_Sales;
-                        //    sale.SpectrumTransfer = item.SpectrumTransfer;
-                        //    sale.SpectrumSales = item.SpectrumSales;
-                        //    sale.SpanishTransfer = item.SpanishTransfer;
-                        //    sale.SpanishSales = item.SpanishSales;
-                        //    sale.ADTCalls = item.ADTCalls;
-                        //    sale.TotalSales = item.TotalSales;
-
-                        //    await _unitOfWork.ClientSalesRepository.AddAsync(sale);
-                        //}
+                            await _unitOfWork.ClientSalesRepository.AddAsync(sale);
+                        }
                     }
 
                     await _unitOfWork.SaveChangesAsync(cancellationToken);

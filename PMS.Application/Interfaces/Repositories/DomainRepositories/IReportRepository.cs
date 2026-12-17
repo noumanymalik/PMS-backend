@@ -9,6 +9,7 @@ namespace PMS.Application.Interfaces.Repositories.DomainRepositories
         Task<IEnumerable<ReportResultDailyOutboundSales>> ReportResultDailyOutboundSales(DateTime startDate, DateTime endDate, CancellationToken cancellationToken = default);
         Task<IEnumerable<ReportResultOutboundSalesSummary>> ReportResultOutboundSalesSummary(DateTime startDate, DateTime endDate, CancellationToken cancellationToken = default);
         Task<IEnumerable<ReportResultClientTransferActivity>> ReportResultClientTransferActivityData(DateTime startDate, DateTime endDate, int? employeeId, int? helpingHand, string? reportType, int? valid, CancellationToken cancellationToken = default);
+        Task<IEnumerable<ReportResultClientWisePerformance>> ReportResultClientWisePerformanceData(DateTime startDate, CancellationToken cancellationToken = default);
 
     }
 }

@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using PMS.Application.Interfaces.Repositories;
 using PMS.Application.Wrappers.Response;
 using PMS.Domain.Entities.Staff;
+using PMS.Domain.Enums;
 
 namespace PMS.Application.Features.Employees.Commands.Create
 {
@@ -25,6 +26,9 @@ namespace PMS.Application.Features.Employees.Commands.Create
         public string? EmailAddressCompany { get; set; } = null!;
         public string? EmailAddressPersonal { get; set; }
         public string? NextOfKin { get; set; }
+        public int? NextOfKinTypeId { get; set; }
+        public string? NextOfKinPhoneNo1 { get; set; }
+        public string? NextOfKinPhoneNo2 { get; set; }
         public string? BankName { get; set; }
         public string? AccountTittle { get; set; }
         public string? BankAccountNo { get; set; }

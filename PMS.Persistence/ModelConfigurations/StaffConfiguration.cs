@@ -32,7 +32,11 @@ namespace PMS.Persistence.ModelConfigurations
                 builder.Property(x => x.PhoneNo2).HasMaxLength(20).IsRequired(false);
                 builder.Property(x => x.EmailAddressCompany).HasMaxLength(500).IsRequired(false);
                 builder.Property(x => x.EmailAddressPersonal).HasMaxLength(500).IsRequired(false);
+
                 builder.Property(x => x.NextOfKin).HasMaxLength(100).IsRequired(false);
+                builder.Property(x => x.NextOfKinType);
+                builder.Property(x => x.NextOfKinPhoneNo1).HasMaxLength(20).IsRequired(false);
+                builder.Property(x => x.NextOfKinPhoneNo2).HasMaxLength(20).IsRequired(false);
 
                 builder.Property(x => x.BankName).HasMaxLength(50).IsRequired(false);
                 builder.Property(x => x.AccountTittle).HasMaxLength(50).IsRequired(false);

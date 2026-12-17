@@ -80,8 +80,7 @@ namespace PMS.Application.Features.AgentSessions.Queries.GetDashboardDataBySuper
                             : null,
 
                         SessionDuration = session?.LoginTime != null
-                            ? TimeOnly.FromTimeSpan(
-                                DateTime.UtcNow - session.LoginTime)
+                            ? DateTime.UtcNow - session.LoginTime
                             : null
                     });
             }
@@ -101,7 +100,8 @@ namespace PMS.Application.Features.AgentSessions.Queries.GetDashboardDataBySuper
             var totalRecords = employeeList.Count;
 
             // Paging
-            var pagedEmployees = employeeList.Skip((request.PageIndex - 1) * request.PageSize).Take(request.PageSize).ToList();
+            //var pagedEmployees = employeeList.Skip((request.PageIndex - 1) * request.PageSize).Take(request.PageSize).ToList();
+            var pagedEmployees = employeeList.Skip((request.PageIndex - 1) * 1000).Take(1000).ToList();
 
             var response = new GetDashboardDataBySupervisorIdResponse
             {

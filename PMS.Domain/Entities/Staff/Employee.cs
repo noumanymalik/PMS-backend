@@ -38,7 +38,11 @@ namespace PMS.Domain.Entities.Staff
         public string EmailAddressCompany { get; set; } = null!;
         public string? EmailAddressPersonal { get; set; }
 
+        // NextOfKin
         public string? NextOfKin { get; set; }
+        public NextOfKinType? NextOfKinType { get; set; }
+        public string? NextOfKinPhoneNo1 { get; set; }
+        public string? NextOfKinPhoneNo2 { get; set; }
 
         // Financial Info
         public string? BankName { get; set; }

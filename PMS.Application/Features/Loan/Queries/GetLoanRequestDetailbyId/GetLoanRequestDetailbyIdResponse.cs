@@ -4,6 +4,7 @@
     {
         public int Id { get; set; }
         public DateTime CreateDate { get; set; }
+        public string EmployeeCode { get; set; }
         public string EmployeeName { get; set; }
         public DateTime JoiningDate { get; set; }
         public string ContactNo { get; set; }

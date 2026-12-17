@@ -16,8 +16,7 @@ namespace PMS.Application.Features.CorrectiveActions.Commands.Create
             .NotEmpty().WithMessage("{PropertyName} is required.");
 
             RuleFor(x => x.ActionId)
-            .NotEmpty().WithMessage("{PropertyName} is required.")
-            .InclusiveBetween(1, 4);
+            .NotEmpty().WithMessage("{PropertyName} is required.");
 
             RuleFor(x => x.Reason)
                 .NotEmpty().WithMessage("{PropertyName} is required.");

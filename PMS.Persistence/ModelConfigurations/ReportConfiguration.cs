@@ -43,4 +43,24 @@ namespace PMS.Persistence.ModelConfigurations
             builder.HasNoKey();
         }
     }
+
+    internal class ReportResultClientWisePerformanceConfiguration : IEntityTypeConfiguration<ReportResultClientWisePerformance>
+    {
+        public void Configure(EntityTypeBuilder<ReportResultClientWisePerformance> builder)
+        {
+            builder.HasNoKey();
+            builder.Property(x => x.Week1)
+                .HasPrecision(18, 2);
+            builder.Property(x => x.Week2)
+                .HasPrecision(18, 2);
+            builder.Property(x => x.Week3)
+                .HasPrecision(18, 2);
+            builder.Property(x => x.Week4)
+                .HasPrecision(18, 2);
+            builder.Property(x => x.Week5)
+                .HasPrecision(18, 2);
+            builder.Property(x => x.Average)
+               .HasPrecision(18, 2);
+        }
+    }
 }

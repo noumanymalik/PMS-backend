@@ -69,6 +69,9 @@ namespace PMS.Persistence.Context
         [NotMapped]
         public DbSet<ReportResultClientTransferActivity> ReportResultClientTransferActivity { get; set; }
 
+        [NotMapped]
+        public DbSet<ReportResultClientWisePerformance> ReportResultClientWisePerformance { get; set; }
+
         public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
         public DbSet<CalenderYear> CalenderYear => Set<CalenderYear>();
         public DbSet<CalenderMonth> CalenderMonth => Set<CalenderMonth>();

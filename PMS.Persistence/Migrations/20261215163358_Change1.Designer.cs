@@ -12,8 +12,8 @@ using PMS.Persistence.Context;
 namespace PMS.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261023193737_initial")]
-    partial class initial
+    [Migration("20261215163358_Change1")]
+    partial class Change1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -616,10 +616,8 @@ namespace PMS.Persistence.Migrations
                     b.Property<DateTime?>("DateUpdated")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("EmployeeName")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("int");
 
                     b.Property<int>("InboundCalls")
                         .HasColumnType("int");
@@ -654,7 +652,12 @@ namespace PMS.Persistence.Migrations
                     b.Property<int?>("UpdatedBy")
                         .HasColumnType("int");
 
+                    b.Property<int>("Week")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("EmployeeId");
 
                     b.ToTable("ClientSales");
                 });
@@ -1314,6 +1317,62 @@ namespace PMS.Persistence.Migrations
                     b.ToTable("ReportResultClientTransferActivity");
                 });
 
+            modelBuilder.Entity("PMS.Domain.Entities.Reporting.ReportResultClientWisePerformance", b =>
+                {
+                    b.Property<decimal>("Average")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Department")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Designation")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("JoiningDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LeadSupervisor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Names")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Supervisor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Week1")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Week2")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Week3")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Week4")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Week5")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.ToTable("ReportResultClientWisePerformance");
+                });
+
             modelBuilder.Entity("PMS.Domain.Entities.Reporting.ReportResultDailyOutboundSales", b =>
                 {
                     b.Property<string>("Code")
@@ -1363,6 +1422,10 @@ namespace PMS.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Huddle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LoginTime")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -1608,7 +1671,7 @@ namespace PMS.Persistence.Migrations
                     b.Property<DateTime>("ValidFromDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("ValidToDate")
+                    b.Property<DateTime?>("ValidToDate")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -1819,6 +1882,17 @@ namespace PMS.Persistence.Migrations
                     b.Property<string>("NextOfKin")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NextOfKinPhoneNo1")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("NextOfKinPhoneNo2")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("NextOfKinType")
+                        .HasColumnType("int");
 
                     b.Property<string>("PermanentAddress")
                         .HasMaxLength(500)
@@ -2225,6 +2299,17 @@ namespace PMS.Persistence.Migrations
                 });
 
             modelBuilder.Entity("PMS.Domain.Entities.Import.CallSummaryInbound", b =>
+                {
+                    b.HasOne("PMS.Domain.Entities.Staff.Employee", "Employee")
+                        .WithMany()
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
+                });
+
+            modelBuilder.Entity("PMS.Domain.Entities.Import.ClientSales", b =>
                 {
                     b.HasOne("PMS.Domain.Entities.Staff.Employee", "Employee")
                         .WithMany()

@@ -76,39 +76,6 @@ namespace PMS.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "ClientSales",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    CreateDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    EmployeeName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    InboundCalls = table.Column<int>(type: "int", nullable: false),
-                    InboundSales = table.Column<int>(type: "int", nullable: false),
-                    TMobileTransfer = table.Column<int>(type: "int", nullable: false),
-                    TMobileSales = table.Column<int>(type: "int", nullable: false),
-                    ATT_Transfer = table.Column<int>(type: "int", nullable: false),
-                    ATT_Sales = table.Column<int>(type: "int", nullable: false),
-                    SpectrumTransfer = table.Column<int>(type: "int", nullable: false),
-                    SpectrumSales = table.Column<int>(type: "int", nullable: false),
-                    SpanishTransfer = table.Column<int>(type: "int", nullable: false),
-                    SpanishSales = table.Column<int>(type: "int", nullable: false),
-                    ADTCalls = table.Column<int>(type: "int", nullable: false),
-                    TotalSales = table.Column<int>(type: "int", nullable: false),
-                    CreatedBy = table.Column<int>(type: "int", nullable: true),
-                    DateCreated = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    UpdatedBy = table.Column<int>(type: "int", nullable: true),
-                    DateUpdated = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    IsArchived = table.Column<bool>(type: "bit", nullable: false),
-                    DateArchived = table.Column<DateTime>(type: "datetime2", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_ClientSales", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Department",
                 columns: table => new
                 {
@@ -241,6 +208,28 @@ namespace PMS.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "ReportResultClientWisePerformance",
+                columns: table => new
+                {
+                    Code = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Names = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Designation = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    JoiningDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Department = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Supervisor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    LeadSupervisor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Week1 = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    Week2 = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    Week3 = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    Week4 = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    Week5 = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    Average = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false)
+                },
+                constraints: table =>
+                {
+                });
+
+            migrationBuilder.CreateTable(
                 name: "ReportResultDailyOutboundSales",
                 columns: table => new
                 {
@@ -263,6 +252,7 @@ namespace PMS.Persistence.Migrations
                     AttendanceDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Code = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Names = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    LoginTime = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     SessionDuration = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Meal = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Prayer = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -731,6 +721,46 @@ namespace PMS.Persistence.Migrations
                     table.PrimaryKey("PK_CallSummaryInbound", x => x.Id);
                     table.ForeignKey(
                         name: "FK_CallSummaryInbound_Employee_EmployeeId",
+                        column: x => x.EmployeeId,
+                        principalTable: "Employee",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "ClientSales",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CreateDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Week = table.Column<int>(type: "int", nullable: false),
+                    EmployeeId = table.Column<int>(type: "int", nullable: false),
+                    InboundCalls = table.Column<int>(type: "int", nullable: false),
+                    InboundSales = table.Column<int>(type: "int", nullable: false),
+                    TMobileTransfer = table.Column<int>(type: "int", nullable: false),
+                    TMobileSales = table.Column<int>(type: "int", nullable: false),
+                    ATT_Transfer = table.Column<int>(type: "int", nullable: false),
+                    ATT_Sales = table.Column<int>(type: "int", nullable: false),
+                    SpectrumTransfer = table.Column<int>(type: "int", nullable: false),
+                    SpectrumSales = table.Column<int>(type: "int", nullable: false),
+                    SpanishTransfer = table.Column<int>(type: "int", nullable: false),
+                    SpanishSales = table.Column<int>(type: "int", nullable: false),
+                    ADTCalls = table.Column<int>(type: "int", nullable: false),
+                    TotalSales = table.Column<int>(type: "int", nullable: false),
+                    CreatedBy = table.Column<int>(type: "int", nullable: true),
+                    DateCreated = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    UpdatedBy = table.Column<int>(type: "int", nullable: true),
+                    DateUpdated = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    IsArchived = table.Column<bool>(type: "bit", nullable: false),
+                    DateArchived = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ClientSales", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_ClientSales_Employee_EmployeeId",
                         column: x => x.EmployeeId,
                         principalTable: "Employee",
                         principalColumn: "Id",
@@ -1210,6 +1240,11 @@ namespace PMS.Persistence.Migrations
                 column: "EmployeeId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_ClientSales_EmployeeId",
+                table: "ClientSales",
+                column: "EmployeeId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_CorrectiveAction_EmployeeId",
                 table: "CorrectiveAction",
                 column: "EmployeeId");
@@ -1362,6 +1397,9 @@ namespace PMS.Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "ReportResultClientTransferActivity");
+
+            migrationBuilder.DropTable(
+                name: "ReportResultClientWisePerformance");
 
             migrationBuilder.DropTable(
                 name: "ReportResultDailyOutboundSales");

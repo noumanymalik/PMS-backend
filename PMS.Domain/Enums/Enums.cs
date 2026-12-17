@@ -18,6 +18,7 @@
         CL_Post_Approved_And_Unpaid_Call_Out = 14,
         CL_Pre_Approved_Sick_Callout = 15,
         CL_Post_approved_unpaid_Sick_Callout = 16,
+        NCNS = 17,
     }
     public enum Approval
     {
@@ -64,6 +65,14 @@
         Fortnightly = 3,
         Monthly = 4,
     }
+    public enum NextOfKinType
+    {
+        Parents = 1,
+        Spouse = 2,
+        Sibling = 3,
+        Partner = 4,
+    }
+
     public enum Legends
     {
         P = 1,
@@ -92,7 +101,8 @@
         VCA = 1,
         FCA,
         WCA,
-        CA
+        CA,
+        Final_Warning
     }
 
     public enum ActionReason

@@ -9,6 +9,7 @@ namespace PMS.Domain.Entities.Reporting
         public DateTime AttendanceDate { get; set; }
         public string Code { get; set; }
         public string Names { get; set; }
+        public string LoginTime { get; set; }
         public string SessionDuration { get; set; }
         public string Meal { get; set; }
         public string Prayer { get; set; }

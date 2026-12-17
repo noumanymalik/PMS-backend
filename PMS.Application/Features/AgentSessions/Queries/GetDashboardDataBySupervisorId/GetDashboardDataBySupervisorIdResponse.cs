@@ -17,7 +17,7 @@
             public TimeOnly? LoginTime { get; set; }
             public string CurrentBreak { get; set; }
             public TimeOnly? BreakStarted { get; set; }
-            public TimeOnly? SessionDuration { get; set; }
+            public TimeSpan? SessionDuration { get; set; }
         }
     }
 

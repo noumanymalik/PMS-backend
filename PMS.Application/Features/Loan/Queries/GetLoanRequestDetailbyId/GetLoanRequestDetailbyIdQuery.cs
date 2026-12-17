@@ -43,6 +43,7 @@ namespace PMS.Application.Features.Loan.Queries.GetLoanRequestDetailbyId
             {
                 Id = loanRequest.Id,
                 CreateDate = loanRequest.CreateDate,
+                EmployeeCode = loanRequest.Employee.Code,
                 EmployeeName = loanRequest.Employee.Name,
                 JoiningDate = loanRequest.Employee.JoiningDate,
                 ContactNo = loanRequest.Employee.PhoneNo1,

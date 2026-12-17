@@ -91,7 +91,8 @@ namespace PMS.Persistence.ModelConfigurations
         {
             builder.Property(x => x.CreateDate);
             builder.Property(x => x.Date);
-            builder.Property(x => x.EmployeeName).HasMaxLength(50).IsRequired();
+            builder.Property(x => x.Week).HasColumnType("int");
+            builder.Property(x => x.EmployeeId).HasColumnType("int");
             builder.Property(x => x.InboundCalls).HasColumnType("int");
             builder.Property(x => x.InboundSales).HasColumnType("int");
             builder.Property(x => x.TMobileTransfer).HasColumnType("int");
@@ -104,7 +105,6 @@ namespace PMS.Persistence.ModelConfigurations
             builder.Property(x => x.SpanishSales).HasColumnType("int");
             builder.Property(x => x.ADTCalls).HasColumnType("int");
             builder.Property(x => x.TotalSales).HasColumnType("int");
-
         }
     }
 }

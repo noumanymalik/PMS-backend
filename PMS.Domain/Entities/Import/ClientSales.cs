@@ -7,7 +7,8 @@ namespace PMS.Domain.Entities.Import
     {
         public DateTime CreateDate { get; set; }
         public DateTime Date { get; set; }
-        public string EmployeeName { get; set; }
+        public int Week { get; set; }
+        public int EmployeeId { get; set; }
         public int InboundCalls { get; set; }
         public int InboundSales { get; set; }
         public int TMobileTransfer {  get; set; }
@@ -20,5 +21,6 @@ namespace PMS.Domain.Entities.Import
         public int SpanishSales { get; set; }
         public int ADTCalls { get; set; }
         public int TotalSales { get; set; }
+        public Employee Employee { get; set; }
     }
 }
